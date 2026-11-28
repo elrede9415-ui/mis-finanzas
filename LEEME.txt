@@ -1,20 +1,16 @@
-MIS FINANZAS — versión preliminar 0.2.0
+MIS FINANZAS v0.5.0 — actualización
 
-PRUEBA: abre index.html en Chrome. La persistencia de archivos locales depende del navegador. Para instalar y usar sin conexión, publica en HTTPS con GitHub Pages.
+1. Crea un respaldo cifrado desde Ajustes antes de actualizar.
+2. Descomprime este ZIP y sube sus siete archivos a la raíz del mismo repositorio GitHub Pages, reemplazando los anteriores. No subas respaldos personales.
+3. Espera a que Actions muestre publicación exitosa. Abre la app, Ajustes > Buscar actualización. Comprueba v0.5.0. No borres datos del navegador.
 
-PUBLICAR EN GITHUB PAGES
-1. Crea un repositorio nuevo, por ejemplo mis-finanzas. Si usas GitHub Free, usa un repositorio público. No subas datos financieros ni respaldos.
-2. Sube index.html, sw.js, manifest.webmanifest, icon.svg, icon-192.png e icon-512.png a la raíz de la rama main. Puedes subir también este LEEME.
-3. En Settings > Pages, elige Deploy from a branch, main y / (root). Guarda. Abre la URL que muestra GitHub cuando termine de publicar.
-4. En Android, abre la URL en Chrome, menú de tres puntos > Instalar aplicación o Agregar a pantalla principal (el nombre puede variar).
-5. Abre la aplicación al menos una vez con internet. Después prueba el modo avión.
+NOVEDADES
+- Fijos: configura nombre, importe mensual, día, cuenta, categoría y primer/último mes. La reserva se mantiene hasta confirmar o descartar el cobro. Al abrir o regresar a la app el día de cobro o después, aparece un aviso (una vez por día por sesión). También se muestra en Inicio mientras existan pendientes. No hay notificaciones con la app cerrada.
+- Sí, se cobró: registra el importe y fecha reales o vincula un movimiento existente. No se resta dos veces si está vinculado.
+- No / cancelar: conserva pendiente, omite solo ese mes o cancela desde el mes seleccionado; no borra gastos previos ni libera pendientes anteriores.
+- Escanear ticket: abre el formulario de gasto, toma foto o elige imagen y pulsa Leer ticket. El OCR sugiere importe, fecha y comercio; verifica siempre. El motor externo se descarga al usarlo, dentro de un iframe aislado. Puede necesitar internet y no se ha verificado en este entorno; si falla, registra manualmente y conserva la foto.
+- Comprobantes: busca, consulta, descarga y edita fotos. Las imágenes se comprimen en JPEG y se guardan junto al movimiento en IndexedDB. Se eliminan si borras el movimiento.
+- Respaldo cifrado con o sin imágenes. La opción sin imágenes no borra las fotos del dispositivo, pero no podrás recuperarlas desde ese archivo. Si tienes muchos tickets, revisa el espacio y conserva respaldos seguros.
+- No hay sincronización bancaria ni pagos reales. Conserva tu contraseña de respaldo.
 
-DATOS: se guardan localmente mediante IndexedDB, separados por origen web. No se trasladan automáticamente de la prueba HTML a la URL publicada. Exporta un respaldo y restáuralo en la versión publicada. El respaldo usa AES-GCM 256 y PBKDF2-SHA256, 600000 iteraciones; sin contraseña no se puede recuperar. La base de datos local no está cifrada. No guardes números completos de tarjetas, claves ni respaldos en el repositorio. Conserva respaldos separados del teléfono. El CSV es texto sin cifrar.
-
-USO: edita las tres cuentas iniciales o agrega nuevas. Registra gastos, ingresos y transferencias. Para pagar una tarjeta, transfiere desde débito a crédito; para retirar efectivo, desde débito a efectivo. En MSI nuevos el gasto y deuda completos se registran al momento de comprar; elige el mes del primer cobro. En la pestaña MSI puedes añadir compras anteriores sin registrarlas como gastos nuevos. Si su deuda ya está incluida en el saldo inicial, selecciona Sí; si no, selecciona No y confirma cuántas cuotas estaban pagadas al comenzar. La aplicación calcula la deuda pendiente, los compromisos hasta el mes actual, el próximo mes y un calendario mensual. El dinero libre estimado es efectivo y débito menos cuotas pendientes hasta fin del mes actual; no incluye ahorros, otras deudas ni gastos futuros. Confirma manualmente las mensualidades con base en el estado de cuenta. Si ya registraste una transferencia de pago de tarjeta, marca las cuotas como pagadas sin crear otra transferencia; si pagas solo esa cuota, puedes registrar la transferencia desde MSI. Si editas o eliminas un pago, revisa el avance de las cuotas. No calcula automáticamente la fecha exacta de corte ni de pago. Las compras MSI existentes de v0.1 se importan con avance cero y primer mes estimado; revísalas en MSI. Los respaldos v0.1 se pueden restaurar en v0.2. Antes de actualizar o abrir otro archivo HTML, crea un respaldo. Si el nuevo archivo no muestra tus datos, restaura ese respaldo. No hay conexión con bancos, PIN ni sincronización. Los saldos iniciales no cuentan como ingresos. Se permiten saldos negativos para reflejar movimientos y errores; no es un sistema bancario.
-
-ACTUALIZACIONES: conserva el mismo origen (dominio y ruta de publicación) y nombre de la base IndexedDB. Antes de modificar la app crea respaldo. Si modificas archivos, incrementa la versión de caché en sw.js. No cambies el esquema sin migración. No borres datos del navegador.
-
-
-V0.3 — CORTES DE CRÉDITO
-Edita cada tarjeta para indicar día de corte y día límite de pago. El corte incluye el día indicado y se considera cerrado al día siguiente. Las compras y pagos se asignan automáticamente; los MSI nuevos sugieren el mes de pago correspondiente. Si ya tenías deuda o MSI anteriores, configura un corte de referencia con el pago para no generar intereses de ese estado de cuenta antes de los pagos posteriores. Los movimientos hasta ese corte no se cuentan otra vez para el estado de cuenta; la deuda total no se modifica. Registra pagos posteriores como transferencias. El cálculo es estimado y no sustituye al banco. El dinero libre reserva cortes cerrados de tarjetas conciliadas y MSI de las demás. Antes de actualizar, crea respaldo. Conserva el mismo repositorio y dirección.
+Pruebas: validación del código, reserva y confirmación, cancelación y pendientes anteriores, restauración compatible y análisis de texto de ejemplo. Navegador y descarga del motor OCR bloqueados en el entorno de desarrollo: falta probar cámara, interfaz y lectura de fotos reales en Android.
