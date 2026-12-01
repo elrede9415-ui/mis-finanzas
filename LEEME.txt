@@ -1,8 +1,8 @@
-MIS FINANZAS v0.5.0 — actualización
+MIS FINANZAS v0.6.0 — actualización
 
 1. Crea un respaldo cifrado desde Ajustes antes de actualizar.
 2. Descomprime este ZIP y sube sus siete archivos a la raíz del mismo repositorio GitHub Pages, reemplazando los anteriores. No subas respaldos personales.
-3. Espera a que Actions muestre publicación exitosa. Abre la app, Ajustes > Buscar actualización. Comprueba v0.5.0. No borres datos del navegador.
+3. Espera a que Actions muestre publicación exitosa. Abre la app, Ajustes > Buscar actualización. Comprueba v0.6.0. No borres datos del navegador.
 
 NOVEDADES
 - Fijos: configura nombre, importe mensual, día, cuenta, categoría y primer/último mes. La reserva se mantiene hasta confirmar o descartar el cobro. Al abrir o regresar a la app el día de cobro o después, aparece un aviso (una vez por día por sesión). También se muestra en Inicio mientras existan pendientes. No hay notificaciones con la app cerrada.
@@ -14,3 +14,15 @@ NOVEDADES
 - No hay sincronización bancaria ni pagos reales. Conserva tu contraseña de respaldo.
 
 Pruebas: validación del código, reserva y confirmación, cancelación y pendientes anteriores, restauración compatible y análisis de texto de ejemplo. Navegador y descarga del motor OCR bloqueados en el entorno de desarrollo: falta probar cámara, interfaz y lectura de fotos reales en Android.
+
+0.5.1: correccion de descarga OCR en espanol, servidor alternativo y manejo de errores.
+
+0.6.0 — RECORDATORIOS EXTERNOS
+- Fijos > Mis suscripciones y pagos mensuales > Recordatorios de calendario. Elige próximo cobro o revisar/cancelar. Si existe último mes con cobro, se propone el siguiente cobro como fecha de renovación: corrígela según las condiciones reales.
+- Cuentas > Cortes > Recordar pago en calendario. Selecciona el vencimiento del corte y verifica la fecha con el banco.
+- Ajustes > Crear recordatorio: para respaldos, garantías, seguros u otros vencimientos.
+- Selecciona fecha y hora (Monterrey), avisos 1/3/7/15/30 días antes. El importe no se comparte por defecto.
+- Abrir Google Calendar prepara el evento. Guarda el evento y configura las notificaciones manualmente: los avisos marcados no se transmiten por el enlace. También puedes guardar cada aviso como evento independiente. El .ics incluye alarmas VALARM; comprueba que tu calendario las importe y notifique.
+- No hay inicio de sesión, sincronización automática ni cancelaciones reales. Si cambia la fecha, modifica también el evento externo. Los pagos recurrentes de la app siguen siendo mensuales.
+- El código parte de 0.5.1; no cambia el esquema de almacenamiento. Conserva el respaldo antes de actualizar.
+- Pruebas de código: fechas, años bisiestos, enlaces, archivo ICS y selección de corte/renovación. Navegación local bloqueada por administrador: falta probar interfaz en Android, importación y notificaciones reales de Google Calendar.
