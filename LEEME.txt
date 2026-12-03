@@ -1,8 +1,8 @@
-MIS FINANZAS v0.6.0 — actualización
+MIS FINANZAS v0.6.1 — actualización
 
 1. Crea un respaldo cifrado desde Ajustes antes de actualizar.
 2. Descomprime este ZIP y sube sus siete archivos a la raíz del mismo repositorio GitHub Pages, reemplazando los anteriores. No subas respaldos personales.
-3. Espera a que Actions muestre publicación exitosa. Abre la app, Ajustes > Buscar actualización. Comprueba v0.6.0. No borres datos del navegador.
+3. Espera a que Actions muestre publicación exitosa. Abre la app, Ajustes > Buscar actualización. Comprueba v0.6.1. No borres datos del navegador.
 
 NOVEDADES
 - Fijos: configura nombre, importe mensual, día, cuenta, categoría y primer/último mes. La reserva se mantiene hasta confirmar o descartar el cobro. Al abrir o regresar a la app el día de cobro o después, aparece un aviso (una vez por día por sesión). También se muestra en Inicio mientras existan pendientes. No hay notificaciones con la app cerrada.
@@ -26,3 +26,14 @@ Pruebas: validación del código, reserva y confirmación, cancelación y pendie
 - No hay inicio de sesión, sincronización automática ni cancelaciones reales. Si cambia la fecha, modifica también el evento externo. Los pagos recurrentes de la app siguen siendo mensuales.
 - El código parte de 0.5.1; no cambia el esquema de almacenamiento. Conserva el respaldo antes de actualizar.
 - Pruebas de código: fechas, años bisiestos, enlaces, archivo ICS y selección de corte/renovación. Navegación local bloqueada por administrador: falta probar interfaz en Android, importación y notificaciones reales de Google Calendar.
+
+0.6.1 — OCR: patrones flexibles de totales, exclusión de impuestos y subtotales, importes candidatos seleccionables, comercios conocidos y categoría opcional, reintento con contraste. Los datos no se modifican hasta guardar el movimiento. Pruebas con transcripciones, no con fotos reales en Android.
+
+VERSIÓN 0.7.0 — Cortes variables y conciliación
+- Haz un respaldo antes de actualizar. Conserva el mismo repositorio, URL y dispositivo. No borres datos de Chrome.
+- En Cuentas → Fechas reales: elige el mes del corte (no el mes de pago), guarda el corte y el vencimiento si ya se conocen. Sin confirmación se usan fechas habituales. Revisa el corte de referencia al corregirlo.
+- En cada gasto de crédito: fecha de compra obligatoria; fecha de cargo y corte asignado opcionales. Los cargos sin confirmar quedan reservados. Puedes editar después.
+- Conciliar / PDF Nu: compara saldo equivalente sin MSI posteriores; permite leer PDF con texto de Nu. La primera lectura requiere internet para PDF.js desde jsDelivr. No se envía intencionalmente el archivo a servicios externos. Revisa cada coincidencia. Los pagos, reembolsos y MSI se revisan manualmente, no se importan como gastos nuevos. No ajustes el saldo inicial solo para cuadrar.
+- Las diferencias no clasificadas se reservan por prudencia. Se muestra también el libre reservando toda la deuda.
+- En MSI utiliza el importe original exacto y revisa el número de mensualidades pagadas. Redondeo de cuotas en centavos; la última absorbe la diferencia.
+- Probado: sintaxis JS, cálculo de fechas variables y cuotas, extracción/interpretación de texto de los dos formatos de estado de cuenta aportados. No se verificó el flujo visual en Android ni la descarga/ejecución de PDF.js desde el navegador.
